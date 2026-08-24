@@ -5,3 +5,5 @@ frontend/.DS_Store
 frontend/.env
 frontend/.env.local
 .pnpm-store/
+__pycache__/
+*.py[cod]
