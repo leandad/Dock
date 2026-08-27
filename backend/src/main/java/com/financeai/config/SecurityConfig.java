@@ -30,7 +30,7 @@ public class SecurityConfig {
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                 // Rutas públicas (no requieren token)
-                .requestMatchers("/usuarios/login", "/usuarios", "/usuarios/register").permitAll()
+                .requestMatchers("/api/**", "/usuarios/**", "/usuarios/login", "/usuarios", "/usuarios/register", "/api/usuarios/analisis").permitAll()
                 .requestMatchers("/h2-console/**").permitAll()
                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 // Todo lo demás requiere autenticación
@@ -49,7 +49,8 @@ public class SecurityConfig {
         configuration.setAllowedOrigins(List.of(
             "http://localhost:3000",
             "http://localhost:4200",
-            "http://localhost:5173"
+            "http://localhost:5173",
+            "https://financeaiwebapp.vercel.app/"
         ));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));
